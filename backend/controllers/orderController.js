@@ -19,12 +19,12 @@ const deliveryCharge = 10
 //gateway initialize
 // const stripe = new Stripe( process.env.STRIPE_SECRET_KEY )
 
-const stripe = Stripe('sk_test_51QH7UoDLOs9Y5KyrXvRfOaRcBMdpidKiuxvcADXcBDfPalQXEkTXrS22msjVPb2Y9k74orcWqFX6zaWFcDbzlMe0001hWe57Nb');
+const stripe = Stripe(process.env.STRIPE_SECRET_KEY);
 
-const razorpayInstance = new razorpay( {
-    key_id : "rzp_test_yCdJquTC727i5J",
-    key_secret : "Juc0iVr70zhj2f7w5n6Qfn9T"
-})
+// const razorpayInstance = new razorpay( {
+//     key_id : "rzp_test_yCdJquTC727i5J",
+//     key_secret : "Juc0iVr70zhj2f7w5n6Qfn9T"
+// })
 
 
 
