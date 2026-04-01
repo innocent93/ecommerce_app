@@ -90,7 +90,7 @@ try {
     const { email, password } = req.body
     
     if (email === process.env.ADMIN_EMAIL && password === process.env.ADMIN_PASSWORD) {
-        const token = await jwt.sign( email+password, process.env.JWT_SECRET );
+        const token = await jwt.sign( email + password, process.env.JWT_SECRET );
         return res.json({success:true,token})
     } else
     {
@@ -103,9 +103,12 @@ try {
 }    
 
 }
-const logoutUser = async( req, res ) => {
+const userProfile = async( req, res ) => {
     
+    const user = await userModel.findById( req.body.userId );
+    res.json(user)
 
+   
 }
 
 
@@ -115,5 +118,5 @@ export
 {
     loginUser,
     registerUser,
-    adminLogin,logoutUser
+    adminLogin,userProfile
 }

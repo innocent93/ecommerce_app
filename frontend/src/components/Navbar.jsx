@@ -4,8 +4,8 @@ import {assets} from "../frontend_assets/assets"
 import { Link, NavLink } from 'react-router-dom'
 import { FaBars, FaDoorOpen, FaSearch, FaShoppingCart, FaUser } from 'react-icons/fa'
 import { ShopContext } from '../context/ShopContext'
-// import { FaBagShopping } from 'react-icons/fa6'
-// import { MdOutlineArrowDropDown } from 'react-icons/md'
+import { FaBagShopping } from 'react-icons/fa6'
+import { MdOutlineArrowDropDown } from 'react-icons/md'
 
 const Navbar = () =>
 {

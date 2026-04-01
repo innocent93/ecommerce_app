@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 // @ts-nocheck
 import React, { useContext, useEffect, useState } from 'react'
 import { ShopContext } from '../context/ShopContext'
@@ -25,7 +26,7 @@ const Login = () =>
         const response = await axios.post( backendUrl + '/api/user/register', { name, email, password } )
         // console.log(response);
                 
-              if (response?.data.success) {
+              if (response.data.success) {
                 setToken( response?.data.token )
                 localStorage.setItem( 'token', response?.data.token )
                 toast.success(response.data.message)
@@ -33,14 +34,16 @@ const Login = () =>
                 
               } else
               {
-                console.log( response?.data.message );
-                toast.error( response?.data.message );
+                // console.log( response?.data.message );
+                toast.error( response.data.message );
                 
               }
         
       } else
       {
-         const response = await axios.post( backendUrl + '/api/user/login', {  email, password } )
+        const response = await axios.post( backendUrl + '/api/user/login', { email, password } )
+        console.log(response);
+        
       if (response.data.success) {
         setToken( response.data.token )
         localStorage.setItem( 'token', response.data.token )

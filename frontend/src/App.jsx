@@ -16,6 +16,8 @@ import Footer from "./components/Footer";
 import SearchBar from "./components/SearchBar";
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css'
+import Verify from "./pages/Verify";
+import SearchPage from "./pages/SearchPage";
 
 const App = () => {
   return (
@@ -33,6 +35,8 @@ const App = () => {
       <Route path="/place-order" element={<PlaceOrder/>} />
       <Route path="/about" element={<About/>} />
       <Route path="/collection" element={<Collection/>} />
+      <Route path="/verify" element={<Verify/>} />
+      <Route path="/search" element={<SearchPage/>} />
       {/* <Route path="*" element={<NotFound/>} /> */}
       </Routes>
       <Footer/>

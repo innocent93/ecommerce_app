@@ -3,14 +3,15 @@
 
 import connectCloudinary from "../db/cloudinary.js";
 import { v2 as cloudinary } from "cloudinary";
+import fs from 'fs'
+import { log } from "console";
 import productModel from "../models/ProductModel.js";
 
 
 
 
 
-import fs from 'fs'
-import { log } from "console";
+
 // import {multer} from 'multer'
 
 
@@ -74,7 +75,7 @@ const addProduct = async (req,res) =>
         const image3 = req.files.image3 && req.files.image3.length > 0 ? req.files.image3[ 0 ] : null;
         const image4 = req.files.image4 && req.files.image4.length > 0 ? req.files.image4[ 0 ] : null;
        
-        
+    
          const images  = [ image1, image2, image3, image4 ].filter(  (item)  => item !== null && item !== undefined ) 
         console.log(images);
         
@@ -180,11 +181,47 @@ const singleProduct = async (req,res) =>
     }
 }
 
+
+const searchProduct = async(req,res)=>{
+    try{
+        const query = req.query.q 
+
+        const regex = new RegExp(query,'i','g')
+
+        const product = await productModel.find({
+            "$or" : [
+                {
+                    name : regex
+                },
+                {
+                    category : regex
+                }
+            ]
+
+        })
+
+
+        res.json({
+            data  : product ,
+            message : "Search product",
+            error : false,
+            success : true
+        })
+    }catch(err){
+        res.json({
+            message : err.message || err,
+            error : true,
+            success : false
+        })
+    }
+}
+
+
 export
 {
     addProduct,
     listProducts,
     removeProduct,
     singleProduct,
-    addproduct
+    addproduct,searchProduct
 }

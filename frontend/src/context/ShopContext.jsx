@@ -1,3 +1,5 @@
+/* eslint-disable react/prop-types */
+/* eslint-disable no-empty */
 // @ts-nocheck
 import { createContext, useEffect, useState } from "react";
 
@@ -14,7 +16,7 @@ const ShopContextProvider = ( { children } ) =>
 
     const backendUrl = import.meta.env.VITE_BACKEND_URL
     
-    const currency = '$'
+    const currency = 'N'
     const delivery_fee = 10
     const [search,setSearch] = useState('')
     const [showSearch,setShowSearch] = useState(false)
@@ -27,10 +29,10 @@ const ShopContextProvider = ( { children } ) =>
     const addToCart = async (itemId,size) =>
     {
 
-if (!size) {
-    toast.error( 'Select Product Size' )
-    return;
-}
+            if (!size) {
+                toast.error( 'Select Product Size' )
+                return;
+            }
 
         let cartData = structuredClone( cartItems );
 
@@ -46,16 +48,37 @@ if (!size) {
             cartData[ itemId ] = {}
             cartData[ itemId ][ size ] = 1;
         }
-        setCartItems(cartData)
+        setCartItems( cartData );
+
+        if (token) {
+            try {
+                await axios.post(backendUrl + "/api/cart/add",{itemId,size},{headers:{token}})
+            } catch (error) {
+                console.log( error );
+                toast.error(error.message)
+                
+            }
+        }
     }
 
-    const updateQuantity = async (itemId,size,quantity) =>
+const updateQuantity = async (itemId,size,quantity) =>
     {
         let cartData = structuredClone( cartItems )
         
         cartData[ itemId ][ size ] = quantity;
         
-        setCartItems(cartData)
+        setCartItems( cartData )
+        
+        if (token) {
+          try {
+            await axios.post(backendUrl + "/api/cart/update", {itemId,size,quantity},{headers:{token}})
+          } catch ( error )
+          {
+              console.log(error);
+              
+            toast.error(error.message)
+          }  
+        }
     }
 
     const getCartCount = () =>
@@ -121,6 +144,18 @@ if (!size) {
         }
     }
 
+    const getUserCart = async(token) => {
+        try {
+            const response = await axios.post(backendUrl + "/api/cart/get", {}, { headers: { token } } )
+            if (response.data.success) {
+                setCartItems(response.data.cartData)
+            }
+        } catch (error) {
+              console.log(error);
+            toast.error(error.message)
+        }
+    }
+
 
     useEffect( () =>
     {
@@ -131,7 +166,8 @@ if (!size) {
     {
         if (!token && localStorage.getItem("token")) {
             
-            setToken(localStorage.getItem("token"))
+            setToken( localStorage.getItem( "token" ) )
+            getUserCart(localStorage.getItem( "token" ))
         }
     },[])
     const value = {
@@ -144,8 +180,14 @@ if (!size) {
         setShowSearch,
         cartItems,
         addToCart,
-        getCartCount, updateQuantity,
-        getCartAmount,navigate,token,setToken,backendUrl
+        getCartCount,
+         updateQuantity,
+        getCartAmount,
+        navigate,token,
+        setToken,
+        backendUrl,
+        getUserCart,
+        setCartItems
     }
 
 
